@@ -673,14 +673,14 @@ h2.pg { margin:0; font-family:var(--fun); font-weight:400; font-size:30px; color
 .ticket b { display:block; font-family:var(--fun); font-weight:400; font-size:24px; line-height:1.2; }
 .ticket .whint { margin:2px 0 0; font-size:15px; color:#4a4f7a; }
 /* result card (pops out of the funnel) */
-.fcard { position:absolute; left:50%; top:10px; transform:translateX(-50%); width:min(92%,330px); background:#1f2560; border:4px solid var(--lemon); border-radius:22px; padding:8px 12px 12px; text-align:center; z-index:7; box-shadow:0 8px 0 rgba(0,0,0,.35), 0 0 30px rgba(255,210,63,.45); }
-.fcard .fe { display:block; font-size:52px; line-height:1.1; }
-.fcard .ff { font-size:46px; font-weight:900; color:#fff; line-height:1.15; letter-spacing:1px; }
-.fcard .fn { margin:2px 0 0; font-family:var(--fun); font-size:24px; color:var(--lemon); }
-.fcard .fl { margin:2px 0 0; font-size:16px; color:#c9cdf5; font-weight:700; }
-.fcard .fh { margin:0; font-family:var(--fun); font-size:22px; color:#ff8a9c; }
-.fcard .fw { margin:6px 0 0; background:#ffe1e5; color:#c62f45; border-radius:10px; padding:6px 8px; font-size:16px; text-wrap:balance; font-weight:900; line-height:1.35; }
-.fcard.no { border-color:var(--hot); box-shadow:0 8px 0 rgba(0,0,0,.35), 0 0 30px rgba(255,77,109,.45); }
+.mach .fcard { position:absolute; left:50%; top:10px; transform:translateX(-50%); width:min(92%,330px); background:#1f2560; border:4px solid var(--lemon); border-radius:22px; padding:8px 12px 12px; text-align:center; z-index:7; box-shadow:0 8px 0 rgba(0,0,0,.35), 0 0 30px rgba(255,210,63,.45); }
+.mach .fcard .fe { display:block; font-size:52px; line-height:1.1; }
+.mach .fcard .ff { font-size:46px; font-weight:900; color:#fff; line-height:1.15; letter-spacing:1px; }
+.mach .fcard .fn { margin:2px 0 0; font-family:var(--fun); font-size:24px; color:var(--lemon); }
+.mach .fcard .fl { margin:2px 0 0; font-size:16px; color:#c9cdf5; font-weight:700; }
+.mach .fcard .fh { margin:0; font-family:var(--fun); font-size:22px; color:#ff8a9c; }
+.mach .fcard .fw { margin:6px 0 0; background:#ffe1e5; color:#c62f45; border-radius:10px; padding:6px 8px; font-size:16px; text-wrap:balance; font-weight:900; line-height:1.35; }
+.mach .fcard.no { border-color:var(--hot); box-shadow:0 8px 0 rgba(0,0,0,.35), 0 0 30px rgba(255,77,109,.45); }
 .fcf { position:absolute; left:0; top:0; width:9px; height:13px; border-radius:2px; z-index:6; pointer-events:none; }
 .fring { position:absolute; left:0; top:0; width:20px; height:20px; margin:-10px 0 0 -10px; border-radius:50%; border:4px solid #fff; z-index:6; pointer-events:none; }
 .fpuff { position:absolute; left:0; top:0; width:34px; height:34px; margin:-17px 0 0 -17px; border-radius:50%; background:radial-gradient(circle at 40% 35%, #5a5a64, #1e1e24 70%); z-index:5; pointer-events:none; }
@@ -707,8 +707,8 @@ h2.pg { margin:0; font-family:var(--fun); font-weight:400; font-size:30px; color
 @keyframes tbad { 0% { filter:none; } 30% { scale:1.35; filter:sepia(1) saturate(6) hue-rotate(-40deg); } 100% { scale:.2; opacity:0; } }
 .tgt.fade { transition:opacity .35s; opacity:0; }
 .tbit { position:absolute; left:0; top:0; width:12px; height:12px; margin:-6px 0 0 -6px; border-radius:3px; background:#f6f4ff; box-shadow:0 2px 0 #8f94c7; pointer-events:none; z-index:3; }
-.laser { position:absolute; height:6px; margin-top:-3px; border-radius:3px; transform-origin:0 50%; background:linear-gradient(90deg, #fff, #ffd23f 30%, #ff5d73); box-shadow:0 0 10px #ffd23f, 0 0 20px #ff5d73; pointer-events:none; z-index:4; animation:laser .2s ease-out forwards; }
-@keyframes laser { from { opacity:1; } to { opacity:0; height:2px; } }
+.slaser { position:absolute; height:6px; margin-top:-3px; border-radius:3px; transform-origin:0 50%; background:linear-gradient(90deg, #fff, #ffd23f 30%, #ff5d73); box-shadow:0 0 10px #ffd23f, 0 0 20px #ff5d73; pointer-events:none; z-index:4; animation:slaser .2s ease-out forwards; }
+@keyframes slaser { from { opacity:1; } to { opacity:0; height:2px; } }
 .shooter { position:absolute; bottom:-6px; left:50%; width:96px; margin-left:-48px; pointer-events:none; z-index:2; }
 .shooter.zap .paco { animation:zap .2s; }
 @keyframes zap { 40% { filter:brightness(1.7) drop-shadow(0 0 10px #ffd23f); translate:0 3px; } }
@@ -1990,7 +1990,7 @@ h2.pg { margin:0; font-family:var(--fun); font-weight:400; font-size:30px; color
       const r = sky.getBoundingClientRect(), hr = head.getBoundingClientRect();
       const hx = hr.left + hr.width / 2 - r.left, hy = hr.top + hr.height * .12 - r.top;
       const L = document.createElement('i'), len = Math.hypot(tx - hx, ty - hy), ang = Math.atan2(ty - hy, tx - hx) * 180 / Math.PI;
-      L.className = 'laser'; L.style.left = hx + 'px'; L.style.top = hy + 'px'; L.style.width = len + 'px'; L.style.transform = 'rotate(' + ang + 'deg)';
+      L.className = 'slaser'; L.style.left = hx + 'px'; L.style.top = hy + 'px'; L.style.width = len + 'px'; L.style.transform = 'rotate(' + ang + 'deg)';
       sky.appendChild(L); setTimeout(() => L.remove(), 220);
       sh.classList.remove('zap'); void sh.offsetWidth; sh.classList.add('zap');
       tone('square', 1400, 300, 0, .09, .05);
